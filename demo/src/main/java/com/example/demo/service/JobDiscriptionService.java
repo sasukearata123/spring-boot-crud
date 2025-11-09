@@ -2,6 +2,9 @@ package com.example.demo.service;
 
 import com.example.demo.model.JobDiscription;
 import com.example.demo.repository.JobDiscriptionRepository;
+import org.springframework.data.domain.Pageable;
+
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,6 +24,11 @@ public class JobDiscriptionService {
 
     public List<JobDiscription> findAll() {
         return repo.findAll();
+    }
+
+    public List<JobDiscription> fewDetails(Integer page) {
+        Pageable topFive = PageRequest.of(page, 5);
+        return repo.findAll(topFive).getContent();
     }
 
     // public Student findById(Long id) {

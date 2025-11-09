@@ -5,6 +5,7 @@ import com.example.demo.service.JobDiscriptionService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/JobDiscription")
@@ -24,6 +25,11 @@ public class JobDiscriptionController {
     @GetMapping
     public List<JobDiscription> getAll() {
         return service.findAll();
+    }
+
+    @GetMapping("/fewDetails")
+    public List<JobDiscription> fewDetails(@RequestBody Map<String, Object> body) {
+        return service.fewDetails((Integer) body.get("page"));
     }
 
     // @GetMapping("/{id}")
